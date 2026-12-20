@@ -26,5 +26,6 @@ fn main() {
     assert(device_serial::read_port(p, again, buf[..]) == 0 && device_serial::take_tx(p, again, buf[..]) == 0);
     assert(device_serial::read_port(other, side, buf[..]) == 3 && buf[0..3] == "XYZ");
     assert(device_serial::close_port(other, side) && device_serial::close_port(p, again));
+    assert(device_serial::serial_diagnostic(-2) == "busy" && device_serial::serial_diagnostic(-3) == "stale handle" && device_serial::serial_diagnostic(-4) == "queue full" && device_serial::serial_diagnostic(0) == "ok");
     print("E2E OK");
 }
